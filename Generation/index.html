@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Generate Desired Code</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8ff;
+            color: #172554;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(30, 64, 175, 0.1);
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            display: none;
+        }
+
+        #output {
+            font-size: 27px;
+            font-weight: bold;
+            color: #1d4ed8;
+            letter-spacing: 5px;
+            margin: 15px 0;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 10px 20px;
+            font-size: 13px;
+        }
+
+        .copy-btn:hover {
+            background: #bfdbfe;
+        }
+
+        footer {
+            margin-top: 35px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">CODE GENERATOR</div>
+
+        <h1>Generate Desired Code</h1>
+
+        <p class="description">
+            Generate random digit codes instantly.
+            Every generated group is unique.
+        </p>
+
+        <button onclick="generateCode()">
+            Get Code
+        </button>
+
+        <div class="result-box" id="resultBox">
+            <p>Your Generated Codes</p>
+            <div id="output"></div>
+            <button class="copy-btn" onclick="copyCode()">
+                Copy Codes
+            </button>
+        </div>
+
+        <footer>
+            Fast • Simple • Unique
+        </footer>
+
+    </div>
+
+    <script>
+        let generatedGroups = [];
+
+        function generateCode() {
+
+            let numberOfGroups = 10;
+            let digitsPerGroup = 4;
+            let newGroups = [];
+
+            for (let i = 0; i < numberOfGroups; i++) {
+
+                let randomNumber = "";
+
+                do {
+                    randomNumber = "";
+
+                    for (let j = 0; j < digitsPerGroup; j++) {
+                        randomNumber += Math.floor(Math.random() * 10);
+                    }
+
+                } while (
+                    generatedGroups.includes(randomNumber) ||
+                    newGroups.includes(randomNumber)
+                );
+
+                newGroups.push(randomNumber);
+            }
+
+            generatedGroups.push(...newGroups);
+
+            document.getElementById("output").innerText =
+                newGroups.join("  ");
+
+            document.getElementById("resultBox").style.display = "block";
+        }
+
+        function copyCode() {
+            let code = document.getElementById("output").innerText;
+
+            navigator.clipboard.writeText(code).then(() => {
+                alert("Codes copied successfully!");
+            });
+        }
+    </script>
+
+</body>
+
+</html>
